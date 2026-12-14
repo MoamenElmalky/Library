@@ -1,72 +1,90 @@
-# 📚 Library Management System
+# Library Management System (C++)
 
-A console-based Library Management System built in **C++** that leverages custom linear data structures to manage book inventory and handle sequential borrow requests.
-
----
-
-## ✨ Features
-
-* **Inventory Management:** Add new books with unique IDs, titles, and stock quantities, or remove existing titles from the catalog.
-* **Search & Display:** Look up specific books by their unique book number or print the entire library catalog.
-* **Library Statistics:** View real-time metrics including the total number of unique titles and total available copies across the library.
-* **Borrow Request Queue:** Submit borrow requests for one or multiple distinct books and quantities.
-* **Batch Request Processing:** Process pending borrow requests in First-In, First-Out (FIFO) order, automatically validating stock availability and updating inventory counts.
+A console-based **Library Management System** built in C++ using custom **Singly Linked List** and **Linked Queue** data structures. The project is modularized into separate header (`.h`) and implementation (`.cpp`) files for clean separation of concerns and maintainability.
 
 ---
 
-## 🏗️ Data Structures & Architecture
+## Project Structure
 
-This project avoids standard library containers (`std::list`, `std::queue`) in favor of custom pointer-based implementations with manual memory management:
-
-1. **Singly Linked List (`BookList` & `BookNode`):**
-   * Stores the library's book records (`bookNo`, `title`, `copies`).
-   * Supports $O(n)$ insertion, deletion, lookup, traversal, and statistical aggregation, with a custom destructor to prevent memory leaks.
-2. **Linked Queue (`borrowRequestsLinkedQueue` & `QueueNode`):**
-   * Manages incoming borrow requests (`requestId`, `bookNo`, `quantity`) using `front` and `rear` pointers.
-   * Ensures fair $O(1)$ `enqueue` and `dequeue` operations when handling user requests.
+```text
+Library/
+├── main.cpp                         # Menu interface & core application loop
+├── BookNode.h                       # Node definition for the book linked list
+├── BookNode.cpp                     # BookNode constructor implementation
+├── BookList.h                       # Singly Linked List class declaration for inventory
+├── BookList.cpp                     # Inventory operations (add, delete, search, borrow, stats)
+├── QueueNode.h                      # Node definition for borrow requests
+├── QueueNode.cpp                    # QueueNode constructor implementation
+├── borrowRequestsLinkedQueue.h      # FIFO Linked Queue class declaration for requests
+└── borrowRequestsLinkedQueue.cpp    # Queue operations (enqueue, dequeue, peek, print)
+```
 
 ---
 
-## 🚀 Getting Started
+## Features & Data Structures
+
+### 1. Book Inventory (`BookList` — Singly Linked List)
+* **Add Book:** Inserts a new book with a unique book number, title, and positive copy count.
+* **Delete Book:** Removes a book record from the linked list by its book number.
+* **Search Book:** Looks up and displays a specific book's details.
+* **Print All Books:** Traverses the linked list to display the entire library catalog.
+* **Show Statistics:** Calculates the total number of unique titles and total available copies across all books.
+
+### 2. Borrow Request System (`borrowRequestsLinkedQueue` — Linked Queue)
+* **Request Borrow (Enqueue):** Allows users to queue borrow requests for one or multiple books along with the desired number of copies, automatically assigning an incremental `Request #ID`.
+* **Process Borrow Requests (Dequeue — FIFO):** Processes pending requests in the exact order they were received:
+  * **Accepted:** Deducts the requested copies from inventory if the book exists and has sufficient stock.
+  * **Rejected:** Flags the request if the book is unavailable or lacks enough copies.
+* **Show Borrow Queue:** Displays all currently queued borrow requests without modifying the queue.
+
+---
+
+## Getting Started
 
 ### Prerequisites
 * A C++ compiler supporting C++11 or later (e.g., `g++`, `clang++`, or MSVC).
 
 ### Compilation & Execution
+Because the project is split across multiple `.cpp` files, compile all source files together:
 
-1. **Clone the repository:**
-   ```bash
-   git clone <YOUR_REPO_URL>
-   cd <REPO_FOLDER_NAME>
-   ```
+```bash
+g++ -std=c++17 main.cpp BookNode.cpp BookList.cpp QueueNode.cpp borrowRequestsLinkedQueue.cpp -o library
+```
 
-2. **Compile the source code:**
-   ```bash
-   g++ -std=c++11 final.cpp -o library_system
-   ```
+Run the compiled executable:
 
-3. **Run the application:**
-   * **Linux / macOS:**
-     ```bash
-     ./library_system
-     ```
-   * **Windows:**
-     ```cmd
-     library_system.exe
-     ```
+* **Linux / macOS:**
+  ```bash
+  ./library
+  ```
+* **Windows (Command Prompt / PowerShell):**
+  ```cmd
+  library.exe
+  ```
 
 ---
 
-## 📋 Menu Overview
+## Menu Options
 
-| Option | Action | Description |
-| :--- | :--- | :--- |
-| `1` | **Add book** | Register a new book number, title, and initial copy count. |
-| `2` | **Delete book** | Remove a book record from the linked list by its book number. |
-| `3` | **Search book** | Find and display details for a specific book number. |
-| `4` | **Print all books** | Display every book currently stored in the library. |
-| `5` | **Show statistics** | Display total unique titles and total available copies. |
-| `6` | **Request borrow** | Enqueue borrow requests for one or more books and quantities. |
-| `7` | **Process borrow requests** | Dequeue and fulfill/reject all pending requests based on stock. |
-| `8` | **Show Borrow Queue** | View all pending requests currently waiting in the queue. |
-| `0` | **Exit** | Clean up allocated memory and exit the program. |
+```text
+Library Management System Menu:
+1. Add book
+2. Delete book
+3. Search book
+4. Print all books
+5. Show statistics
+6. Request borrow
+7. Process current borrow request
+8. Show Borrow Queue
+0. Exit
+```
+
+---
+
+## Contributors
+
+* **Tarek** — `BookNode` & `BookList`
+* **Hossam** — `BookList`
+* **Moamen Elmalky** — `QueueNode`, `borrowRequestsLinkedQueue` & multi-copy borrow logic
+* **3okasha** — `borrowRequestsLinkedQueue` & `main` menu logic
+* **Mazen** — `main` menu logic & system testing
