@@ -5,17 +5,8 @@
    allows users to add, delete, search, and print books in the library. It also
    provides statistics about the number of books and total copies available in
    the library. The project uses a linked list to store the books and a queue to
-   manage borrow requests;
-
-    Team number : 15;
-
-    Team members:
-        1) مازن محمد السيد علي - 252000302
-        2) محمد طارق محمد جاد علي - 252001067
-        3) حسام نبيل دياب فاوي - 252000108
-        4) مؤمن محمد عبدالعزيز السيد - 252000298
-        5) محمد ابراهيم محمد عكاشه  - 252000314
-
+   manage borrow requests
+   
     Project details:
        -> to be done
  */
