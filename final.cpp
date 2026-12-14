@@ -171,14 +171,14 @@ public:
       cout << "The library is empty" << endl;
       return;
     }
-    int cnt = 0;
+    
     BookNode *current = head;
     while (current != nullptr) {
       printBook(current);
-      cnt++;
+    
       current = current->next;
     }
-    cout << cnt << endl;
+    
   }
 
   void showStatistics() {
