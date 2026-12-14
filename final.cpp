@@ -16,8 +16,7 @@
         4) مؤمن محمد عبدالعزيز السيد - 252000298
         5) محمد ابراهيم محمد عكاشه  - 252000314
 
-    Project details:
-       -> to be done
+    
  */
 
 #include <iostream>
@@ -25,7 +24,9 @@
 
 using namespace std;
 
-class BookNode { // -> tarek
+
+// book linked lists node class 
+class BookNode { 
 public:
   int bookNo;
   string title;
@@ -40,10 +41,11 @@ public:
   }
 };
 
-class BookList { // -> tarek and hossam
+class BookList { 
 private:
   BookNode *head;
 
+  // function to find the book with this number and return the node pointer to it, if not found return nullptr
   BookNode *findNode(int no) {
     BookNode *current = head;
     while (current != nullptr) {
@@ -55,11 +57,12 @@ private:
     return nullptr;
   }
 
+  // function to print the information of the book
   void printBook(BookNode *node) {
     cout << "Book No: " << node->bookNo << endl;
     cout << "Title: " << node->title << endl;
     cout << "Copies: " << node->copies << endl;
-    cout << "------------------------" << endl;
+    // cout << "------------------------" << endl;
   }
 
 public:
@@ -77,11 +80,15 @@ public:
 
   bool exists(int no) { return findNode(no) != nullptr; }
 
+
+  // adding book to the libirary
   void addBook(int no, string title, int copies) {
+    // checking if the book already exists
     if (exists(no)) {
       cout << "Error: Book number " << no << " already exists" << endl;
       return;
     }
+    // checking if the number of the copies is valid
     if (copies <= 0) {
       cout << "Error: Copies cannot be negative or zero" << endl;
       return;
@@ -98,7 +105,8 @@ public:
     }
     cout << "Book added successfully" << endl;
   }
-  // Moamen Added this
+  
+  // function to check if we can borrow this book or no
   bool BorrowBook(int no, int qty) {
     BookNode *current = findNode(no);
     if (current == nullptr || current->copies < qty || qty <= 0)
@@ -107,6 +115,7 @@ public:
     return true;
   }
 
+  // function to delete  the book from the library  
   void deleteBook(int no) {
     if (isEmpty()) {
       cout << "The library is empty" << endl;
@@ -134,6 +143,7 @@ public:
     cout << "Book deleted successfully" << endl;
   }
 
+  // function to search if the book exists and if yes it prints it
   void searchBook(int no) {
     if (isEmpty()) {
       cout << "The library is empty" << endl;
@@ -161,14 +171,17 @@ public:
       cout << "The library is empty" << endl;
       return;
     }
+    
     BookNode *current = head;
     while (current != nullptr) {
       printBook(current);
+    
       current = current->next;
     }
+    
   }
 
-  void showStatistics() { // to be reviewed
+  void showStatistics() {
     int count = 0;
     int totalCopies = 0;
     BookNode *current = head;
@@ -182,11 +195,10 @@ public:
   }
 };
 
-class QueueNode { // -> moamen elmalky
+class QueueNode { 
 public:
   int requestId;
   int info;
-  // Moamen Added quantity here to start requesting more than one book
   int quantity;
   QueueNode *next;
 
@@ -198,7 +210,7 @@ public:
   }
 };
 
-class borrowRequestsLinkedQueue { // -> moamen elmalky and 3okasha
+class borrowRequestsLinkedQueue {
 private:
   QueueNode *front;
   QueueNode *rear;
@@ -309,11 +321,8 @@ void showMenu() {
   cout << "0. Exit" << endl;
 }
 
-int main() { // -> mazen and 3okasha
-             /*
-                 - testing everything
-                 - write the menu logic and all helper functions needed for the menu
-              */
+int main() { 
+
   borrowRequestsLinkedQueue borrowQueue;
   BookList bookList;
 
@@ -407,8 +416,8 @@ int main() { // -> mazen and 3okasha
     } else {
       cout << "Invalid choice. Please try again." << endl;
     }
+    cout << "---------------------------------------";
   } while (choise != "0");
 
-  cout << "---------------------------------------";
   return 0;
 }
